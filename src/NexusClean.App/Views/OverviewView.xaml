@@ -1,0 +1,203 @@
+<UserControl x:Class="NexusClean.App.Views.OverviewView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctrl="clr-namespace:NexusClean.App.Controls">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="0,0,6,18">
+      <!-- Page Header -->
+      <Grid Margin="0,0,0,18">
+        <StackPanel>
+          <TextBlock Text="{DynamicResource OverviewTitle}" Style="{StaticResource PageTitle}"/>
+          <TextBlock Text="{DynamicResource OverviewSubtitle}" Style="{StaticResource PageSubtitle}"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+          <Button Content="{DynamicResource ActionRefresh}" Command="{Binding RefreshCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0"/>
+          <Button Content="{DynamicResource ActionOneClick}" Command="{Binding OneClickMaintenanceCommand}" Style="{StaticResource PrimaryButton}"/>
+        </StackPanel>
+      </Grid>
+
+      <!-- Hero Health Row -->
+      <Grid Margin="0,0,0,16">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="320"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Style="{StaticResource GlassCard}" Margin="0,0,14,0">
+          <StackPanel HorizontalAlignment="Center">
+            <ctrl:CircularHealthGauge Width="180" Height="180" Score="{Binding Snapshot.HealthScore.TotalScore}" Subtitle="{Binding Snapshot.HealthScore.GradeKey}"/>
+            <TextBlock Text="{DynamicResource LabelHealthScore}" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,8,0,2"/>
+            <TextBlock Text="{DynamicResource HealthRubricNote}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="250" Margin="0,4,0,10"/>
+            <Button Content="Score Breakdown" Command="{Binding ToggleBreakdownCommand}" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Center"/>
+          </StackPanel>
+        </Border>
+
+        <Grid Grid.Column="1">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+
+          <Border Style="{StaticResource StatCard}" Margin="0,0,10,10">
+            <StackPanel>
+              <TextBlock Text="{DynamicResource LabelTotalCapacity}" Style="{StaticResource MutedLabel}"/>
+              <TextBlock Text="{Binding Snapshot.TotalDiskBytes, Converter={StaticResource BytesToString}}" FontSize="22" FontWeight="Bold" Margin="0,6,0,0"/>
+              <TextBlock Text="{Binding Snapshot.UsedDiskBytes, Converter={StaticResource BytesToString}, StringFormat=Used: {0}}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="1" Style="{StaticResource StatCard}" Margin="0,0,10,10">
+            <StackPanel>
+              <TextBlock Text="{DynamicResource LabelAvailableSpace}" Style="{StaticResource MutedLabel}"/>
+              <TextBlock Text="{Binding Snapshot.FreeDiskBytes, Converter={StaticResource BytesToString}}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource SuccessBrush}" Margin="0,6,0,0"/>
+              <TextBlock Text="{DynamicResource LabelDriveHealth}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="2" Style="{StaticResource StatCard}" Margin="0,0,0,10">
+            <StackPanel>
+              <TextBlock Text="{DynamicResource LabelCpuUsage}" Style="{StaticResource MutedLabel}"/>
+              <TextBlock Text="{Binding Snapshot.CpuUsagePercent, StringFormat={}{0:0.0}%}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,6,0,0"/>
+              <ProgressBar Value="{Binding Snapshot.CpuUsagePercent}" Maximum="100" Margin="0,6,0,0"/>
+            </StackPanel>
+          </Border>
+
+          <Border Grid.Row="1" Style="{StaticResource StatCard}" Margin="0,0,10,10">
+            <StackPanel>
+              <TextBlock Text="{DynamicResource LabelRamUsage}" Style="{StaticResource MutedLabel}"/>
+              <TextBlock Text="{Binding Snapshot.MemoryUsagePercent, StringFormat={}{0:0.0}%}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}" Margin="0,6,0,0"/>
+              <TextBlock FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0">
+                <Run Text="{Binding Snapshot.UsedMemoryBytes, Converter={StaticResource BytesToString}, Mode=OneWay}"/>
+                <Run Text=" / "/>
+                <Run Text="{Binding Snapshot.TotalMemoryBytes, Converter={StaticResource BytesToString}, Mode=OneWay}"/>
+              </TextBlock>
+            </StackPanel>
+          </Border>
+          <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource StatCard}" Margin="0,0,10,10">
+            <StackPanel>
+              <TextBlock Text="{DynamicResource LabelDetectedJunk}" Style="{StaticResource MutedLabel}"/>
+              <TextBlock Text="{Binding Snapshot.DetectedJunkBytes, Converter={StaticResource BytesToString}}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource WarningBrush}" Margin="0,6,0,0"/>
+              <TextBlock Text="{Binding LastScanDisplay, StringFormat=Last Scan: {0}}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource StatCard}" Margin="0,0,0,10">
+            <StackPanel>
+              <TextBlock Text="{DynamicResource LabelDuplicateSize}" Style="{StaticResource MutedLabel}"/>
+              <TextBlock Text="{Binding Snapshot.DuplicateFilesBytes, Converter={StaticResource BytesToString}}" FontSize="22" FontWeight="Bold" Margin="0,6,0,0"/>
+              <TextBlock Text="{Binding LastCleanDisplay, StringFormat=Last Clean: {0}}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0"/>
+            </StackPanel>
+          </Border>
+
+          <Border Grid.Row="2" Style="{StaticResource StatCard}" Margin="0,0,10,0">
+            <StackPanel>
+              <TextBlock Text="{DynamicResource LabelInstalledApps}" Style="{StaticResource MutedLabel}"/>
+              <TextBlock Text="{Binding Snapshot.InstalledAppsCount}" FontSize="22" FontWeight="Bold" Margin="0,6,0,0"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource StatCard}" Margin="0,0,10,0">
+            <StackPanel>
+              <TextBlock Text="{DynamicResource LabelStartupApps}" Style="{StaticResource MutedLabel}"/>
+              <TextBlock Text="{Binding Snapshot.StartupAppsCount}" FontSize="22" FontWeight="Bold" Margin="0,6,0,0"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource StatCard}">
+            <StackPanel>
+              <TextBlock Text="{DynamicResource LabelWindowsVersion}" Style="{StaticResource MutedLabel}"/>
+              <TextBlock Text="{Binding Snapshot.WindowsCaption}" FontSize="13.5" FontWeight="SemiBold" Margin="0,6,0,0" TextTrimming="CharacterEllipsis"/>
+              <TextBlock Text="{Binding Snapshot.WindowsBuild, StringFormat=Build {0}}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Grid>
+
+      <!-- Transparent Health Score Factor Breakdown -->
+      <Border Style="{StaticResource GlassCard}" Margin="0,0,0,16"
+              Visibility="{Binding ShowScoreBreakdown, Converter={StaticResource BoolToVis}}">
+        <StackPanel>
+          <TextBlock Text="Health Score Calculation Breakdown (100 Points Total)" Style="{StaticResource SectionTitle}" Margin="0,0,0,10"/>
+          <ItemsControl ItemsSource="{Binding ScoreFactors}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Grid Margin="0,5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170"/>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="*"/>
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{Binding Label}" FontWeight="Medium"/>
+                  <ProgressBar Grid.Column="1" Value="{Binding Score}" Maximum="{Binding MaxScore}" Height="6" VerticalAlignment="Center" Margin="8,0"/>
+                  <TextBlock Grid.Column="2" TextAlignment="Right" FontWeight="SemiBold" Foreground="{DynamicResource AccentPrimaryBrush}">
+                    <Run Text="{Binding Score, Mode=OneWay}"/><Run Text=" / "/><Run Text="{Binding MaxScore, Mode=OneWay}"/>
+                  </TextBlock>
+                  <TextBlock Grid.Column="3" Text="{Binding Detail}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="14,0,0,0"/>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <!-- Drives & Physical Disk Health -->
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="1.2*"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Style="{StaticResource GlassCard}" Margin="0,0,12,0">
+          <StackPanel>
+            <TextBlock Text="Connected Drives" Style="{StaticResource SectionTitle}" Margin="0,0,0,12"/>
+            <ItemsControl ItemsSource="{Binding Drives}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Background="{DynamicResource BgSurfaceBrush}" CornerRadius="10" Padding="14,10" Margin="0,0,0,8">
+                    <StackPanel>
+                      <Grid>
+                        <TextBlock FontWeight="SemiBold" FontSize="13.5">
+                          <Run Text="{Binding Name, Mode=OneWay}"/><Run Text="  "/><Run Text="{Binding VolumeLabel, Mode=OneWay}"/>
+                        </TextBlock>
+                        <TextBlock HorizontalAlignment="Right" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}">
+                          <Run Text="{Binding FreeBytes, Converter={StaticResource BytesToString}, Mode=OneWay}"/> free / <Run Text="{Binding TotalBytes, Converter={StaticResource BytesToString}, Mode=OneWay}"/>
+                        </TextBlock>
+                      </Grid>
+                      <ProgressBar Value="{Binding UsedPercent}" Maximum="100" Height="6" Margin="0,8,0,0"/>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" Style="{StaticResource GlassCard}">
+          <StackPanel>
+            <TextBlock Text="Physical Storage Health" Style="{StaticResource SectionTitle}" Margin="0,0,0,12"/>
+            <ItemsControl ItemsSource="{Binding DriveHealth}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Background="{DynamicResource BgSurfaceBrush}" CornerRadius="10" Padding="14,10" Margin="0,0,0,8">
+                    <StackPanel>
+                      <Grid>
+                        <TextBlock Text="{Binding DeviceName}" FontWeight="SemiBold"/>
+                        <Border Background="#2236D69A" CornerRadius="6" Padding="8,2" HorizontalAlignment="Right">
+                          <TextBlock Text="{Binding HealthStatus}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SuccessBrush}"/>
+                        </Border>
+                      </Grid>
+                      <TextBlock Text="{Binding Details}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="{Binding StatusMessage}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,8,0,0"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,141 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+  <!-- App Branding -->
+  <sys:String x:Key="AppName">NEXUS CLEAN</sys:String>
+  <sys:String x:Key="AppSubtitle">Advanced Windows Care System</sys:String>
+
+  <!-- Navigation (16 Screens) -->
+  <sys:String x:Key="NavOverview">Overview</sys:String>
+  <sys:String x:Key="NavSmartClean">Smart Clean</sys:String>
+  <sys:String x:Key="NavDeepClean">Deep Clean</sys:String>
+  <sys:String x:Key="NavDuplicates">Duplicate Finder</sys:String>
+  <sys:String x:Key="NavUninstaller">Deep Uninstaller</sys:String>
+  <sys:String x:Key="NavDropZone">Drag &amp; Drop Deletion</sys:String>
+  <sys:String x:Key="NavDiskAnalyzer">Disk Analyzer</sys:String>
+  <sys:String x:Key="NavLargeFiles">Large Files</sys:String>
+  <sys:String x:Key="NavStartup">Startup Manager</sys:String>
+  <sys:String x:Key="NavPrivacy">Privacy Cleaner</sys:String>
+  <sys:String x:Key="NavEmptyFolders">Empty Folders</sys:String>
+  <sys:String x:Key="NavRestore">Restore Center</sys:String>
+  <sys:String x:Key="NavSchedule">Scheduled Maintenance</sys:String>
+  <sys:String x:Key="NavReports">Reports &amp; Logs</sys:String>
+  <sys:String x:Key="NavSettings">Settings</sys:String>
+  <sys:String x:Key="NavAbout">About Developer</sys:String>
+
+  <!-- Common Actions -->
+  <sys:String x:Key="ActionScan">Scan Now</sys:String>
+  <sys:String x:Key="ActionClean">Clean Selected</sys:String>
+  <sys:String x:Key="ActionDelete">Delete Selected</sys:String>
+  <sys:String x:Key="ActionCancel">Cancel</sys:String>
+  <sys:String x:Key="ActionPause">Pause</sys:String>
+  <sys:String x:Key="ActionResume">Resume</sys:String>
+  <sys:String x:Key="ActionRefresh">Refresh</sys:String>
+  <sys:String x:Key="ActionConfirm">Confirm &amp; Proceed</sys:String>
+  <sys:String x:Key="ActionOpenFolder">Open Location</sys:String>
+  <sys:String x:Key="ActionExportPdf">Export PDF</sys:String>
+  <sys:String x:Key="ActionExportCsv">Export CSV</sys:String>
+  <sys:String x:Key="ActionBrowseFolder">Add Folder</sys:String>
+  <sys:String x:Key="ActionRestore">Restore</sys:String>
+  <sys:String x:Key="ActionVerify">Verify Integrity</sys:String>
+  <sys:String x:Key="ActionSave">Save Settings</sys:String>
+  <sys:String x:Key="ActionClose">Close</sys:String>
+  <sys:String x:Key="ActionOneClick">One-Click Maintenance</sys:String>
+
+  <!-- Status & Badges -->
+  <sys:String x:Key="StatusStandardUser">Standard User</sys:String>
+  <sys:String x:Key="StatusAdminElevated">Administrator</sys:String>
+  <sys:String x:Key="StatusReady">Ready</sys:String>
+  <sys:String x:Key="StatusScanning">Scanning...</sys:String>
+  <sys:String x:Key="StatusPaused">Paused</sys:String>
+  <sys:String x:Key="StatusCompleted">Completed</sys:String>
+  <sys:String x:Key="StatusEmpty">No items to display.</sys:String>
+  <sys:String x:Key="BadgeAdminRequired">Admin Required</sys:String>
+
+  <!-- Overview -->
+  <sys:String x:Key="OverviewTitle">System Overview</sys:String>
+  <sys:String x:Key="OverviewSubtitle">Real-time Windows telemetry, disk capacity, and transparent health scoring</sys:String>
+  <sys:String x:Key="LabelHealthScore">System Health Score</sys:String>
+  <sys:String x:Key="LabelTotalCapacity">Total Capacity</sys:String>
+  <sys:String x:Key="LabelUsedSpace">Used Space</sys:String>
+  <sys:String x:Key="LabelAvailableSpace">Available Space</sys:String>
+  <sys:String x:Key="LabelCpuUsage">CPU Usage</sys:String>
+  <sys:String x:Key="LabelRamUsage">RAM Usage</sys:String>
+  <sys:String x:Key="LabelWindowsVersion">Windows Version</sys:String>
+  <sys:String x:Key="LabelDriveHealth">Drive Health</sys:String>
+  <sys:String x:Key="LabelLastScan">Last Scan</sys:String>
+  <sys:String x:Key="LabelLastClean">Last Cleanup</sys:String>
+  <sys:String x:Key="LabelDetectedJunk">Detected Junk</sys:String>
+  <sys:String x:Key="LabelDuplicateSize">Duplicate Size</sys:String>
+  <sys:String x:Key="LabelInstalledApps">Installed Apps</sys:String>
+  <sys:String x:Key="LabelStartupApps">Startup Items</sys:String>
+  <sys:String x:Key="LabelNever">Never</sys:String>
+  <sys:String x:Key="HealthRubricNote">Score calculated from measurable Storage (30), Junk (25), Startup (20), Memory (15), and Maintenance Recency (10).</sys:String>
+
+  <!-- Smart & Deep Clean -->
+  <sys:String x:Key="SmartCleanTitle">Smart Clean</sys:String>
+  <sys:String x:Key="SmartCleanSubtitle">Safely remove Windows temporary files, crash dumps, and verified application caches</sys:String>
+  <sys:String x:Key="DeepCleanTitle">Deep Clean</sys:String>
+  <sys:String x:Key="DeepCleanSubtitle">Extended GPU shader caches, Store app temp files, upgrade logs, and optional folder patterns</sys:String>
+  <sys:String x:Key="SafetyGuarantee">Never removes saved passwords, bookmarks, browser profiles, user documents, active downloads, or files in use.</sys:String>
+
+  <!-- Duplicate Finder -->
+  <sys:String x:Key="DuplicatesTitle">Duplicate File Finder</sys:String>
+  <sys:String x:Key="DuplicatesSubtitle">Size + partial hash + full SHA-256 verification with NTFS hard-link identity protection</sys:String>
+  <sys:String x:Key="DupSmartSelect">Smart Select</sys:String>
+  <sys:String x:Key="DupKeepOne">Select All Except Original</sys:String>
+  <sys:String x:Key="DupSafetyNote">NEXUS CLEAN never automatically selects all copies in a duplicate group.</sys:String>
+
+  <!-- Deep Uninstaller -->
+  <sys:String x:Key="UninstallerTitle">Deep Uninstaller</sys:String>
+  <sys:String x:Key="UninstallerSubtitle">Official uninstaller workflow plus identity-verified leftover file and registry cleanup</sys:String>
+  <sys:String x:Key="TabInstalledApps">Installed Applications</sys:String>
+  <sys:String x:Key="TabForcedUninstall">Forced Uninstall</sys:String>
+  <sys:String x:Key="TabLeftoverReview">Leftover Review</sys:String>
+  <sys:String x:Key="BtnStandardUninstall">Standard Uninstall</sys:String>
+  <sys:String x:Key="BtnScanLeftovers">Scan Leftovers</sys:String>
+  <sys:String x:Key="BtnCleanLeftovers">Back Up &amp; Remove Selected</sys:String>
+
+  <!-- Drop Zone -->
+  <sys:String x:Key="DropZoneTitle">DROP ZONE — DEEP DELETE</sys:String>
+  <sys:String x:Key="DropZoneSubtitle">Drag files, folders, or shortcuts here for controlled deletion with protected-path safeguards</sys:String>
+  <sys:String x:Key="DropZonePrompt">Drop files, folders, or shortcuts here</sys:String>
+  <sys:String x:Key="ModeSafeDelete">Safe Delete (Recycle Bin)</sys:String>
+  <sys:String x:Key="ModePermanentDelete">Permanent Delete</sys:String>
+  <sys:String x:Key="ModeSecureErase">Secure Erase (Overwrite)</sys:String>
+  <sys:String x:Key="SsdLimitationNote">Important: Software overwriting cannot guarantee unrecoverability on SSDs, NVMe drives, or wear-leveled storage.</sys:String>
+
+  <!-- Disk Analyzer / Large / Empty -->
+  <sys:String x:Key="DiskAnalyzerTitle">Disk Analyzer</sys:String>
+  <sys:String x:Key="DiskAnalyzerSubtitle">Interactive treemap, largest folders, largest files, and extension breakdown</sys:String>
+  <sys:String x:Key="LargeFilesTitle">Large Files Finder</sys:String>
+  <sys:String x:Key="LargeFilesSubtitle">Locate oversized files consuming storage without ever auto-deleting them</sys:String>
+  <sys:String x:Key="EmptyFoldersTitle">Empty Folder Finder</sys:String>
+  <sys:String x:Key="EmptyFoldersSubtitle">Safely detect and remove unused empty directories</sys:String>
+
+  <!-- Startup & Privacy -->
+  <sys:String x:Key="StartupTitle">Startup Manager</sys:String>
+  <sys:String x:Key="StartupSubtitle">Inspect Windows startup entries with live Authenticode digital signature verification</sys:String>
+  <sys:String x:Key="PrivacyTitle">Privacy Cleaner</sys:String>
+  <sys:String x:Key="PrivacySubtitle">Clean optional browsing and activity traces; passwords are never touched</sys:String>
+  <sys:String x:Key="SensitiveWarningHeader">Sensitive Opt-In Data (Unchecked by Default)</sys:String>
+
+  <!-- Restore / Schedule / Reports / Settings / About -->
+  <sys:String x:Key="RestoreTitle">Backup &amp; Restore Center</sys:String>
+  <sys:String x:Key="RestoreSubtitle">SHA-256 verified registry and file backups with rollback and integrity checks</sys:String>
+  <sys:String x:Key="ScheduleTitle">Scheduled Maintenance</sys:String>
+  <sys:String x:Key="ScheduleSubtitle">Automated recurring cleaning synced with Windows Task Scheduler</sys:String>
+  <sys:String x:Key="ReportsTitle">Reports &amp; Activity Logs</sys:String>
+  <sys:String x:Key="ReportsSubtitle">Detailed audit history, structured diagnostic logs, and PDF/CSV exports</sys:String>
+  <sys:String x:Key="SettingsTitle">Settings</sys:String>
+  <sys:String x:Key="SettingsSubtitle">Customize appearance, language, cleaning safety defaults, backups, and updates</sys:String>
+  <sys:String x:Key="AboutTitle">About Developer</sys:String>
+  <sys:String x:Key="AboutSubtitle">NEXUS CLEAN engineering profile, version metadata, and open-source notices</sys:String>
+  <sys:String x:Key="DevName">Eng. Dhiaa Abdulrahman Al-Hmiri</sys:String>
+  <sys:String x:Key="DevTitle">IT Engineer | Software Developer | Graphic Designer</sys:String>
+  <sys:String x:Key="DevLocation">Sana'a, Republic of Yemen</sys:String>
+  <sys:String x:Key="NotificationsTitle">Notifications</sys:String>
+  <sys:String x:Key="BtnCheckUpdates">Check for Updates</sys:String>
+  <sys:String x:Key="ConfirmWarningTitle">Confirm Operation</sys:String>
+  <sys:String x:Key="IrreversibleBanner">WARNING: This action may be irreversible. Please verify every selected target before continuing.</sys:String>
+</ResourceDictionary>

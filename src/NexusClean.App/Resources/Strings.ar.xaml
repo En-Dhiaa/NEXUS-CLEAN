@@ -1,0 +1,141 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+  <!-- App Branding -->
+  <sys:String x:Key="AppName">نيكسوس كلين</sys:String>
+  <sys:String x:Key="AppSubtitle">نظام العناية المتقدم بنظام ويندوز</sys:String>
+
+  <!-- Navigation (16 Screens) -->
+  <sys:String x:Key="NavOverview">نظرة عامة</sys:String>
+  <sys:String x:Key="NavSmartClean">التنظيف الذكي</sys:String>
+  <sys:String x:Key="NavDeepClean">التنظيف العميق</sys:String>
+  <sys:String x:Key="NavDuplicates">كاشف الملفات المكررة</sys:String>
+  <sys:String x:Key="NavUninstaller">إلغاء التثبيت العميق</sys:String>
+  <sys:String x:Key="NavDropZone">الحذف بالسحب والإفلات</sys:String>
+  <sys:String x:Key="NavDiskAnalyzer">محلل الأقراص</sys:String>
+  <sys:String x:Key="NavLargeFiles">الملفات الكبيرة</sys:String>
+  <sys:String x:Key="NavStartup">مدير بدء التشغيل</sys:String>
+  <sys:String x:Key="NavPrivacy">منظف الخصوصية</sys:String>
+  <sys:String x:Key="NavEmptyFolders">المجلدات الفارغة</sys:String>
+  <sys:String x:Key="NavRestore">مركز الاستعادة</sys:String>
+  <sys:String x:Key="NavSchedule">الصيانة المجدولة</sys:String>
+  <sys:String x:Key="NavReports">التقارير والسجلات</sys:String>
+  <sys:String x:Key="NavSettings">الإعدادات</sys:String>
+  <sys:String x:Key="NavAbout">عن المطور</sys:String>
+
+  <!-- Common Actions -->
+  <sys:String x:Key="ActionScan">فحص الآن</sys:String>
+  <sys:String x:Key="ActionClean">تنظيف المحدد</sys:String>
+  <sys:String x:Key="ActionDelete">حذف المحدد</sys:String>
+  <sys:String x:Key="ActionCancel">إلغاء</sys:String>
+  <sys:String x:Key="ActionPause">إيقاف مؤقت</sys:String>
+  <sys:String x:Key="ActionResume">استئناف</sys:String>
+  <sys:String x:Key="ActionRefresh">تحديث</sys:String>
+  <sys:String x:Key="ActionConfirm">تأكيد والمتابعة</sys:String>
+  <sys:String x:Key="ActionOpenFolder">فتح الموقع</sys:String>
+  <sys:String x:Key="ActionExportPdf">تصدير PDF</sys:String>
+  <sys:String x:Key="ActionExportCsv">تصدير CSV</sys:String>
+  <sys:String x:Key="ActionBrowseFolder">إضافة مجلد</sys:String>
+  <sys:String x:Key="ActionRestore">استعادة</sys:String>
+  <sys:String x:Key="ActionVerify">التحقق من السلامة</sys:String>
+  <sys:String x:Key="ActionSave">حفظ الإعدادات</sys:String>
+  <sys:String x:Key="ActionClose">إغلاق</sys:String>
+  <sys:String x:Key="ActionOneClick">صيانة بنقرة واحدة</sys:String>
+
+  <!-- Status & Badges -->
+  <sys:String x:Key="StatusStandardUser">مستخدم قياسي</sys:String>
+  <sys:String x:Key="StatusAdminElevated">صلاحيات مسؤول</sys:String>
+  <sys:String x:Key="StatusReady">جاهز</sys:String>
+  <sys:String x:Key="StatusScanning">جاري الفحص...</sys:String>
+  <sys:String x:Key="StatusPaused">متوقف مؤقتاً</sys:String>
+  <sys:String x:Key="StatusCompleted">مكتمل</sys:String>
+  <sys:String x:Key="StatusEmpty">لا توجد عناصر لعرضها.</sys:String>
+  <sys:String x:Key="BadgeAdminRequired">يتطلب صلاحية مسؤول</sys:String>
+
+  <!-- Overview -->
+  <sys:String x:Key="OverviewTitle">نظرة عامة على النظام</sys:String>
+  <sys:String x:Key="OverviewSubtitle">بيانات ويندوز الحية وسعة الأقراص ومؤشر الصحة الشفاف</sys:String>
+  <sys:String x:Key="LabelHealthScore">مؤشر صحة النظام</sys:String>
+  <sys:String x:Key="LabelTotalCapacity">السعة الإجمالية</sys:String>
+  <sys:String x:Key="LabelUsedSpace">المساحة المستخدمة</sys:String>
+  <sys:String x:Key="LabelAvailableSpace">المساحة المتاحة</sys:String>
+  <sys:String x:Key="LabelCpuUsage">استخدام المعالج</sys:String>
+  <sys:String x:Key="LabelRamUsage">استخدام الذاكرة</sys:String>
+  <sys:String x:Key="LabelWindowsVersion">إصدار ويندوز</sys:String>
+  <sys:String x:Key="LabelDriveHealth">حالة القرص</sys:String>
+  <sys:String x:Key="LabelLastScan">آخر فحص</sys:String>
+  <sys:String x:Key="LabelLastClean">آخر تنظيف</sys:String>
+  <sys:String x:Key="LabelDetectedJunk">المخلفات المكتشفة</sys:String>
+  <sys:String x:Key="LabelDuplicateSize">حجم المكررات</sys:String>
+  <sys:String x:Key="LabelInstalledApps">التطبيقات المثبتة</sys:String>
+  <sys:String x:Key="LabelStartupApps">برامج بدء التشغيل</sys:String>
+  <sys:String x:Key="LabelNever">لم يتم بعد</sys:String>
+  <sys:String x:Key="HealthRubricNote">يُحسب المؤشر بشفافية من المساحة الحرة (30)، المخلفات (25)، بدء التشغيل (20)، الذاكرة (15)، وحداثة الصيانة (10).</sys:String>
+
+  <!-- Smart & Deep Clean -->
+  <sys:String x:Key="SmartCleanTitle">التنظيف الذكي</sys:String>
+  <sys:String x:Key="SmartCleanSubtitle">إزالة الملفات المؤقتة ومخلفات الأعطال وذاكرة التخزين المؤقت بأمان تام</sys:String>
+  <sys:String x:Key="DeepCleanTitle">التنظيف العميق</sys:String>
+  <sys:String x:Key="DeepCleanSubtitle">تنظيف مخبأ الرسوميات ومخلفات تطبيقات المتجر وسجلات الترقية والأنماط الاختيارية</sys:String>
+  <sys:String x:Key="SafetyGuarantee">لا يحذف البرنامج كلمات المرور المحفوظة أو الإشارات المرجعية أو ملفات المستخدم أو التنزيلات النشطة أو الملفات قيد الاستخدام.</sys:String>
+
+  <!-- Duplicate Finder -->
+  <sys:String x:Key="DuplicatesTitle">كاشف الملفات المكررة</sys:String>
+  <sys:String x:Key="DuplicatesSubtitle">مطابقة الحجم والتجزئة الجزئية وبصمة SHA-256 الكاملة مع حماية الروابط الصلبة NTFS</sys:String>
+  <sys:String x:Key="DupSmartSelect">تحديد ذكي</sys:String>
+  <sys:String x:Key="DupKeepOne">تحديد الكل عدا الأصل</sys:String>
+  <sys:String x:Key="DupSafetyNote">لا يقوم البرنامج تلقائياً بتحديد جميع النسخ داخل أي مجموعة مكررة.</sys:String>
+
+  <!-- Deep Uninstaller -->
+  <sys:String x:Key="UninstallerTitle">إلغاء التثبيت العميق</sys:String>
+  <sys:String x:Key="UninstallerSubtitle">تشغيل مزيل التثبيت الرسمي مع فحص دقيق للمخلفات والملفات ومفاتيح الريجستري</sys:String>
+  <sys:String x:Key="TabInstalledApps">التطبيقات المثبتة</sys:String>
+  <sys:String x:Key="TabForcedUninstall">إزالة قسرية</sys:String>
+  <sys:String x:Key="TabLeftoverReview">مراجعة المخلفات</sys:String>
+  <sys:String x:Key="BtnStandardUninstall">إزالة قياسية</sys:String>
+  <sys:String x:Key="BtnScanLeftovers">فحص المخلفات</sys:String>
+  <sys:String x:Key="BtnCleanLeftovers">نسخ احتياطي وإزالة المحدد</sys:String>
+
+  <!-- Drop Zone -->
+  <sys:String x:Key="DropZoneTitle">منطقة الإسقاط — الحذف العميق</sys:String>
+  <sys:String x:Key="DropZoneSubtitle">اسحب الملفات أو المجلدات أو الاختصارات للحذف الآمن مع حماية مسارات النظام</sys:String>
+  <sys:String x:Key="DropZonePrompt">أسقط الملفات أو المجلدات أو الاختصارات هنا</sys:String>
+  <sys:String x:Key="ModeSafeDelete">حذف آمن (سلة المحذوفات)</sys:String>
+  <sys:String x:Key="ModePermanentDelete">حذف نهائي</sys:String>
+  <sys:String x:Key="ModeSecureErase">مسح آمن (كتابة فوق البيانات)</sys:String>
+  <sys:String x:Key="SsdLimitationNote">ملاحظة هامة: لا يمكن للكتابة فوق البيانات ضمان عدم الاسترجاع على أقراص SSD أو NVMe الحديثة.</sys:String>
+
+  <!-- Disk Analyzer / Large / Empty -->
+  <sys:String x:Key="DiskAnalyzerTitle">محلل الأقراص</sys:String>
+  <sys:String x:Key="DiskAnalyzerSubtitle">خريطة شجرية تفاعلية وأكبر المجلدات والملفات وتوزيع الامتدادات</sys:String>
+  <sys:String x:Key="LargeFilesTitle">الملفات الكبيرة</sys:String>
+  <sys:String x:Key="LargeFilesSubtitle">اكتشاف الملفات الضخمة دون حذفها تلقائياً أبداً</sys:String>
+  <sys:String x:Key="EmptyFoldersTitle">المجلدات الفارغة</sys:String>
+  <sys:String x:Key="EmptyFoldersSubtitle">اكتشاف وإزالة المجلدات الفارغة غير المستخدمة بأمان</sys:String>
+
+  <!-- Startup & Privacy -->
+  <sys:String x:Key="StartupTitle">مدير بدء التشغيل</sys:String>
+  <sys:String x:Key="StartupSubtitle">فحص برامج بدء التشغيل مع التحقق الفعلي من التوقيع الرقمي Authenticode</sys:String>
+  <sys:String x:Key="PrivacyTitle">منظف الخصوصية</sys:String>
+  <sys:String x:Key="PrivacySubtitle">تنظيف آثار التصفح الاختيارية دون المساس بكلمات المرور المحفوظة</sys:String>
+  <sys:String x:Key="SensitiveWarningHeader">بيانات حساسة اختيارية (غير محددة افتراضياً)</sys:String>
+
+  <!-- Restore / Schedule / Reports / Settings / About -->
+  <sys:String x:Key="RestoreTitle">مركز النسخ الاحتياطي والاستعادة</sys:String>
+  <sys:String x:Key="RestoreSubtitle">نسخ احتياطية للريجستري والملفات موثقة ببصمة SHA-256 مع إمكانية الاستعادة</sys:String>
+  <sys:String x:Key="ScheduleTitle">الصيانة المجدولة</sys:String>
+  <sys:String x:Key="ScheduleSubtitle">تنظيف دوري متزامن مع مجدول مهام ويندوز</sys:String>
+  <sys:String x:Key="ReportsTitle">التقارير وسجل النشاط</sys:String>
+  <sys:String x:Key="ReportsSubtitle">سجل عمليات مفصل وسجلات تشخيصية وتصدير PDF و CSV</sys:String>
+  <sys:String x:Key="SettingsTitle">الإعدادات</sys:String>
+  <sys:String x:Key="SettingsSubtitle">تخصيص المظهر واللغة وقواعد الأمان والنسخ الاحتياطي والتحديثات</sys:String>
+  <sys:String x:Key="AboutTitle">عن المطور</sys:String>
+  <sys:String x:Key="AboutSubtitle">بطاقة المطور ومعلومات الإصدار وتراخيص المصادر المفتوحة</sys:String>
+  <sys:String x:Key="DevName">المهندس ضياء عبدالرحمن الحميري</sys:String>
+  <sys:String x:Key="DevTitle">مهندس تقنية معلومات | مطور برمجيات | مصمم جرافيك</sys:String>
+  <sys:String x:Key="DevLocation">صنعاء، الجمهورية اليمنية</sys:String>
+  <sys:String x:Key="NotificationsTitle">الإشعارات</sys:String>
+  <sys:String x:Key="BtnCheckUpdates">التحقق من التحديثات</sys:String>
+  <sys:String x:Key="ConfirmWarningTitle">تأكيد العملية</sys:String>
+  <sys:String x:Key="IrreversibleBanner">تحذير: قد تكون هذه العملية غير قابلة للتراجع. يرجى مراجعة جميع العناصر المحددة قبل المتابعة.</sys:String>
+</ResourceDictionary>

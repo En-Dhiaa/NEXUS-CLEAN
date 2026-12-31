@@ -5,7 +5,9 @@
     <DrawingImage.Drawing>
       <DrawingGroup>
         <GeometryDrawing Brush="#1836CFFF" Geometry="M60,60 m-52,0 a52,52 0 1,0 104,0 a52,52 0 1,0 -104,0"/>
-        <GeometryDrawing Brush="#162336" Pen="#36CFFF,2" Geometry="M60,18 L92,36 L92,76 L60,94 L28,76 L28,36 Z"/>
+        <GeometryDrawing Brush="#162336" Geometry="M60,18 L92,36 L92,76 L60,94 L28,76 L28,36 Z">
+          <GeometryDrawing.Pen><Pen Brush="#36CFFF" Thickness="2"/></GeometryDrawing.Pen>
+        </GeometryDrawing>
         <GeometryDrawing Brush="#36CFFF" Geometry="M60,30 L67,48 L85,55 L67,62 L60,80 L53,62 L35,55 L53,48 Z"/>
         <GeometryDrawing Brush="#766BFF" Geometry="M84,24 L87,32 L95,35 L87,38 L84,46 L81,38 L73,35 L81,32 Z"/>
       </DrawingGroup>
@@ -16,8 +18,12 @@
     <DrawingImage.Drawing>
       <DrawingGroup>
         <GeometryDrawing Brush="#18766BFF" Geometry="M60,60 m-52,0 a52,52 0 1,0 104,0 a52,52 0 1,0 -104,0"/>
-        <GeometryDrawing Brush="#162336" Pen="#766BFF,2.5" Geometry="M26,28 L66,28 L66,80 L26,80 Z"/>
-        <GeometryDrawing Brush="#111C2B" Pen="#36CFFF,2.5" Geometry="M48,38 L88,38 L88,90 L48,90 Z"/>
+        <GeometryDrawing Brush="#162336" Geometry="M26,28 L66,28 L66,80 L26,80 Z">
+          <GeometryDrawing.Pen><Pen Brush="#766BFF" Thickness="2.5"/></GeometryDrawing.Pen>
+        </GeometryDrawing>
+        <GeometryDrawing Brush="#111C2B" Geometry="M48,38 L88,38 L88,90 L48,90 Z">
+          <GeometryDrawing.Pen><Pen Brush="#36CFFF" Thickness="2.5"/></GeometryDrawing.Pen>
+        </GeometryDrawing>
         <GeometryDrawing Brush="#36D69A" Geometry="M58,56 L78,56 L78,61 L58,61 Z M58,67 L72,67 L72,72 L58,72 Z"/>
       </DrawingGroup>
     </DrawingImage.Drawing>
@@ -27,9 +33,13 @@
     <DrawingImage.Drawing>
       <DrawingGroup>
         <GeometryDrawing Brush="#18FF5268" Geometry="M60,60 m-52,0 a52,52 0 1,0 104,0 a52,52 0 1,0 -104,0"/>
-        <GeometryDrawing Brush="#162336" Pen="#36CFFF,2" Geometry="M30,34 L90,34 L90,88 L30,88 Z"/>
+        <GeometryDrawing Brush="#162336" Geometry="M30,34 L90,34 L90,88 L30,88 Z">
+          <GeometryDrawing.Pen><Pen Brush="#36CFFF" Thickness="2"/></GeometryDrawing.Pen>
+        </GeometryDrawing>
         <GeometryDrawing Brush="#766BFF" Geometry="M30,34 L90,34 L90,46 L30,46 Z"/>
-        <GeometryDrawing Pen="#FF5268,4" Geometry="M48,56 L72,80 M72,56 L48,80"/>
+        <GeometryDrawing Geometry="M48,56 L72,80 M72,56 L48,80">
+          <GeometryDrawing.Pen><Pen Brush="#FF5268" Thickness="4"/></GeometryDrawing.Pen>
+        </GeometryDrawing>
       </DrawingGroup>
     </DrawingImage.Drawing>
   </DrawingImage>
@@ -38,8 +48,12 @@
     <DrawingImage.Drawing>
       <DrawingGroup>
         <GeometryDrawing Brush="#1836D69A" Geometry="M60,60 m-52,0 a52,52 0 1,0 104,0 a52,52 0 1,0 -104,0"/>
-        <GeometryDrawing Brush="#162336" Pen="#36D69A,2.5" Geometry="M60,16 L96,30 L92,68 C89,86 75,98 60,104 C45,98 31,86 28,68 L24,30 Z"/>
-        <GeometryDrawing Pen="#36CFFF,3.5" Geometry="M36,60 L48,60 L54,44 L64,74 L72,54 L84,54"/>
+        <GeometryDrawing Brush="#162336" Geometry="M60,16 L96,30 L92,68 C89,86 75,98 60,104 C45,98 31,86 28,68 L24,30 Z">
+          <GeometryDrawing.Pen><Pen Brush="#36D69A" Thickness="2.5"/></GeometryDrawing.Pen>
+        </GeometryDrawing>
+        <GeometryDrawing Geometry="M36,60 L48,60 L54,44 L64,74 L72,54 L84,54">
+          <GeometryDrawing.Pen><Pen Brush="#36CFFF" Thickness="3.5"/></GeometryDrawing.Pen>
+        </GeometryDrawing>
       </DrawingGroup>
     </DrawingImage.Drawing>
   </DrawingImage>
@@ -60,8 +74,12 @@
     <DrawingImage.Drawing>
       <DrawingGroup>
         <GeometryDrawing Brush="#1836D69A" Geometry="M60,60 m-52,0 a52,52 0 1,0 104,0 a52,52 0 1,0 -104,0"/>
-        <GeometryDrawing Brush="#162336" Pen="#36CFFF,2.5" Geometry="M60,20 L92,34 L88,68 C84,84 72,94 60,100 C48,94 36,84 32,68 L28,34 Z"/>
-        <GeometryDrawing Pen="#36D69A,4" Geometry="M46,60 L56,70 L76,48"/>
+        <GeometryDrawing Brush="#162336" Geometry="M60,20 L92,34 L88,68 C84,84 72,94 60,100 C48,94 36,84 32,68 L28,34 Z">
+          <GeometryDrawing.Pen><Pen Brush="#36CFFF" Thickness="2.5"/></GeometryDrawing.Pen>
+        </GeometryDrawing>
+        <GeometryDrawing Geometry="M46,60 L56,70 L76,48">
+          <GeometryDrawing.Pen><Pen Brush="#36D69A" Thickness="4"/></GeometryDrawing.Pen>
+        </GeometryDrawing>
       </DrawingGroup>
     </DrawingImage.Drawing>
   </DrawingImage>

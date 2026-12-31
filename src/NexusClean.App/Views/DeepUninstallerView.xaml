@@ -1,0 +1,129 @@
+<UserControl x:Class="NexusClean.App.Views.DeepUninstallerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="0,0,6,10">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <Grid Margin="0,0,0,12">
+      <StackPanel>
+        <TextBlock Text="{DynamicResource UninstallerTitle}" Style="{StaticResource PageTitle}"/>
+        <TextBlock Text="{DynamicResource UninstallerSubtitle}" Style="{StaticResource PageSubtitle}"/>
+      </StackPanel>
+      <Button Content="{DynamicResource ActionRefresh}" Command="{Binding RefreshCommand}" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+    </Grid>
+
+    <TabControl Grid.Row="1" SelectedIndex="{Binding ActiveTabIndex}">
+      <!-- Tab 1: Installed Apps -->
+      <TabItem Header="{DynamicResource TabInstalledApps}">
+        <Grid Margin="0,10,0,0">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
+          <Grid Margin="0,0,0,10">
+            <TextBox Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" Width="340" HorizontalAlignment="Left" ToolTip="Search by name or publisher"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+              <CheckBox Content="Create Restore Point (Admin)" IsChecked="{Binding CreateRestorePoint}" Margin="0,0,14,0"/>
+              <CheckBox Content="Show System Components" IsChecked="{Binding IncludeSystemComponents}"/>
+            </StackPanel>
+          </Grid>
+          <Border Grid.Row="1" Style="{StaticResource GlassCard}" Padding="0">
+            <DataGrid ItemsSource="{Binding FilteredApps}" SelectedItem="{Binding SelectedApp}">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Application" Binding="{Binding Name}" Width="1.8*"/>
+                <DataGridTextColumn Header="Publisher" Binding="{Binding Publisher}" Width="1.3*"/>
+                <DataGridTextColumn Header="Version" Binding="{Binding Version}" Width="105"/>
+                <DataGridTextColumn Header="Install Date" Binding="{Binding InstallDate}" Width="98"/>
+                <DataGridTextColumn Header="Size" Binding="{Binding EstimatedSizeBytes, Converter={StaticResource BytesToString}}" Width="92"/>
+                <DataGridTextColumn Header="Source" Binding="{Binding InstallSource}" Width="95"/>
+              </DataGrid.Columns>
+            </DataGrid>
+          </Border>
+          <Grid Grid.Row="2" Margin="0,10,0,0">
+            <TextBlock Text="{Binding SelectedApp.InstallLocation}" FlowDirection="LeftToRight" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+            <Button Content="{DynamicResource BtnStandardUninstall}" Command="{Binding StandardUninstallCommand}" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right"/>
+          </Grid>
+        </Grid>
+      </TabItem>
+
+      <!-- Tab 2: Forced Uninstall -->
+      <TabItem Header="{DynamicResource TabForcedUninstall}">
+        <Border Style="{StaticResource GlassCard}" Margin="0,14,0,0" VerticalAlignment="Top">
+          <StackPanel MaxWidth="680" HorizontalAlignment="Left">
+            <TextBlock Text="Forced Uninstall &amp; Residual Trace Scanner" Style="{StaticResource SectionTitle}"/>
+            <TextBlock Text="Specify an executable (.exe), shortcut (.lnk), installation directory, or exact application name. NEXUS CLEAN will only match demonstrably associated leftovers." Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,6,0,14"/>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <TextBox Text="{Binding ForcedTargetPath, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight"/>
+              <Button Grid.Column="1" Content="EXE / LNK" Command="{Binding BrowseExeCommand}" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"/>
+              <Button Grid.Column="2" Content="Folder" Command="{Binding BrowseFolderCommand}" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"/>
+            </Grid>
+            <Button Content="{DynamicResource BtnScanLeftovers}" Command="{Binding ForcedScanCommand}" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Margin="0,14,0,0"/>
+          </StackPanel>
+        </Border>
+      </TabItem>
+
+      <!-- Tab 3: Leftover Review -->
+      <TabItem Header="{DynamicResource TabLeftoverReview}">
+        <Grid Margin="0,10,0,0">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
+          <Border Style="{StaticResource GlassCard}" Padding="0" Margin="0,0,0,10">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Top" Text="Detected Leftover Files &amp; Folders" Style="{StaticResource SectionTitle}" Margin="14,10"/>
+              <DataGrid ItemsSource="{Binding LeftoverFiles}">
+                <DataGrid.Columns>
+                  <DataGridTemplateColumn Width="42">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate><CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center"/></DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="120"/>
+                  <DataGridTextColumn Header="Confidence" Binding="{Binding Confidence}" Width="90"/>
+                  <DataGridTextColumn Header="Size" Binding="{Binding SizeBytes, Converter={StaticResource BytesToString}}" Width="85"/>
+                  <DataGridTextColumn Header="Path" Binding="{Binding Path}" Width="2*"/>
+                  <DataGridTextColumn Header="Reason" Binding="{Binding Reason}" Width="1.6*"/>
+                </DataGrid.Columns>
+              </DataGrid>
+            </DockPanel>
+          </Border>
+          <Border Grid.Row="1" Style="{StaticResource GlassCard}" Padding="0">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Top" Text="Detected Related Registry Keys (Backed Up Before Deletion)" Style="{StaticResource SectionTitle}" Margin="14,10"/>
+              <DataGrid ItemsSource="{Binding LeftoverRegistry}">
+                <DataGrid.Columns>
+                  <DataGridTemplateColumn Width="42">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate><CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center"/></DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTextColumn Header="View" Binding="{Binding RegistryView}" Width="75"/>
+                  <DataGridTextColumn Header="Full Registry Path" Binding="{Binding FullPath}" Width="2.2*"/>
+                  <DataGridTextColumn Header="Reason" Binding="{Binding Reason}" Width="1.8*"/>
+                </DataGrid.Columns>
+              </DataGrid>
+            </DockPanel>
+          </Border>
+          <Grid Grid.Row="2" Margin="0,10,0,0">
+            <TextBlock Text="{Binding ReportSummary}" Foreground="{DynamicResource SuccessBrush}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+            <Button Content="{DynamicResource BtnCleanLeftovers}" Command="{Binding CleanLeftoversCommand}" Style="{StaticResource DangerButton}" HorizontalAlignment="Right"/>
+          </Grid>
+        </Grid>
+      </TabItem>
+    </TabControl>
+
+    <TextBlock Grid.Row="2" Text="{Binding Status}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,8,0,0"/>
+  </Grid>
+</UserControl>

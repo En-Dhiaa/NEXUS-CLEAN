@@ -1,0 +1,73 @@
+<UserControl x:Class="NexusClean.App.Views.RestoreCenterView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="0,0,6,10">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <Grid Margin="0,0,0,12">
+      <StackPanel>
+        <TextBlock Text="{DynamicResource RestoreTitle}" Style="{StaticResource PageTitle}"/>
+        <TextBlock Text="{DynamicResource RestoreSubtitle}" Style="{StaticResource PageSubtitle}"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <Button Content="Create System Restore Point" Command="{Binding CreateRestorePointCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0"/>
+        <Button Content="{DynamicResource ActionRefresh}" Command="{Binding RefreshCommand}" Style="{StaticResource PrimaryButton}"/>
+      </StackPanel>
+    </Grid>
+
+    <TabControl Grid.Row="1">
+      <TabItem Header="Backup Vault">
+        <Border Style="{StaticResource GlassCard}" Padding="0" Margin="0,8,0,0">
+          <DataGrid ItemsSource="{Binding Backups}">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Created" Binding="{Binding CreatedAt, Converter={StaticResource DateShort}}" Width="125"/>
+              <DataGridTextColumn Header="Type" Binding="{Binding BackupType}" Width="120"/>
+              <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="1.6*"/>
+              <DataGridTextColumn Header="Original Path" Binding="{Binding OriginalPath}" Width="2*"/>
+              <DataGridTemplateColumn Header="Integrity" Width="95">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate>
+                    <TextBlock Text="{Binding IntegrityStatus}" Foreground="{Binding IntegrityStatus, Converter={StaticResource IntegrityToBrush}}" FontWeight="SemiBold"/>
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="Actions" Width="175">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                      <Button Content="Verify" Padding="8,3" FontSize="11" Style="{StaticResource SecondaryButton}" Margin="0,0,4,0"
+                              Command="{Binding DataContext.VerifyCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/>
+                      <Button Content="Restore" Padding="8,3" FontSize="11" Style="{StaticResource SecondaryButton}" Margin="0,0,4,0"
+                              Command="{Binding DataContext.RestoreCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/>
+                      <Button Content="✕" Padding="6,3" FontSize="11" Style="{StaticResource GhostIconButton}"
+                              Command="{Binding DataContext.DeleteBackupCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/>
+                    </StackPanel>
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+            </DataGrid.Columns>
+          </DataGrid>
+        </Border>
+      </TabItem>
+      <TabItem Header="Restore History">
+        <Border Style="{StaticResource GlassCard}" Padding="0" Margin="0,8,0,0">
+          <DataGrid ItemsSource="{Binding Restores}">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Date" Binding="{Binding RestoredAt, Converter={StaticResource DateShort}}" Width="130"/>
+              <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="1.5*"/>
+              <DataGridTextColumn Header="Path" Binding="{Binding OriginalPath}" Width="1.8*"/>
+              <DataGridTextColumn Header="Succeeded" Binding="{Binding Succeeded}" Width="85"/>
+              <DataGridTextColumn Header="Message" Binding="{Binding Message}" Width="2*"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </Border>
+      </TabItem>
+    </TabControl>
+
+    <TextBlock Grid.Row="2" Text="{Binding Status}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,10,0,0"/>
+  </Grid>
+</UserControl>

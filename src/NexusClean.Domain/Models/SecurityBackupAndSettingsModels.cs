@@ -93,8 +93,8 @@ public sealed class AppSettings
     public bool ShowNotifications { get; set; } = true;
     public bool ConfirmDestructiveActions { get; set; } = true;
     public bool RememberWindowPosition { get; set; } = true;
-    public double WindowLeft { get; set; } = double.NaN;
-    public double WindowTop { get; set; } = double.NaN;
+    public double? WindowLeft { get; set; }
+    public double? WindowTop { get; set; }
     public double WindowWidth { get; set; } = 1360;
     public double WindowHeight { get; set; } = 840;
     public bool WindowMaximized { get; set; }

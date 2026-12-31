@@ -53,6 +53,14 @@ public sealed class DuplicateFinderService : IDuplicateFinderService
         var seenPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         int scannedCount = 0;
 
+        if (ct.IsCancellationRequested)
+        {
+            result.WasCancelled = true;
+            sw.Stop();
+            result.Elapsed = sw.Elapsed;
+            return result;
+        }
+
         await Task.Run(async () =>
         {
             foreach (var root in options.TargetPaths.Where(Directory.Exists))

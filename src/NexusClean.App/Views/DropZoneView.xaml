@@ -1,0 +1,81 @@
+<UserControl x:Class="NexusClean.App.Views.DropZoneView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="0,0,6,10">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="190"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <StackPanel Margin="0,0,0,12">
+      <TextBlock Text="{DynamicResource DropZoneTitle}" Style="{StaticResource PageTitle}"/>
+      <TextBlock Text="{DynamicResource DropZoneSubtitle}" Style="{StaticResource PageSubtitle}"/>
+    </StackPanel>
+
+    <!-- Futuristic Drag & Drop Target -->
+    <Border Grid.Row="1" x:Name="DropTarget" AllowDrop="True"
+            DragOver="DropTarget_DragOver" DragLeave="DropTarget_DragLeave" Drop="DropTarget_Drop"
+            Background="#1636CFFF" BorderBrush="{DynamicResource AccentPrimaryBrush}" BorderThickness="2"
+            CornerRadius="18" Margin="0,0,0,12">
+      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+        <Path Data="{StaticResource IconDropZone}" Stroke="{DynamicResource AccentPrimaryBrush}" StrokeThickness="2.5"
+              Width="44" Height="44" Stretch="Uniform" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+        <TextBlock Text="{DynamicResource DropZonePrompt}" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+        <TextBlock Text="Files • Folders • Desktop Shortcuts (.lnk)" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" Margin="0,4,0,12"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+          <Button Content="Add Files" Command="{Binding BrowseFilesCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0"/>
+          <Button Content="Add Folder" Command="{Binding BrowseFolderCommand}" Style="{StaticResource SecondaryButton}"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <!-- Deletion Mode Selector -->
+    <StackPanel Grid.Row="2" Margin="0,0,0,10">
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+        <Button Content="{DynamicResource ModeSafeDelete}" Command="{Binding SetModeCommand}" CommandParameter="RecycleBin" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0"/>
+        <Button Content="{DynamicResource ModePermanentDelete}" Command="{Binding SetModeCommand}" CommandParameter="Permanent" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0"/>
+        <Button Content="{DynamicResource ModeSecureErase}" Command="{Binding SetModeCommand}" CommandParameter="SecureErase" Style="{StaticResource SecondaryButton}" Margin="0,0,14,0"/>
+        <TextBlock Text="{Binding Mode, StringFormat=Active Mode: {0}}" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{DynamicResource AccentPrimaryBrush}"/>
+      </StackPanel>
+      <Border Background="#26FFB84D" BorderBrush="{DynamicResource WarningBrush}" BorderThickness="1" CornerRadius="9" Padding="12,8"
+              Visibility="{Binding IsSecureMode, Converter={StaticResource BoolToVis}}">
+        <TextBlock Text="{DynamicResource SsdLimitationNote}" FontSize="12" Foreground="{DynamicResource WarningBrush}" TextWrapping="Wrap"/>
+      </Border>
+    </StackPanel>
+
+    <Border Grid.Row="3" Style="{StaticResource GlassCard}" Padding="0">
+      <DataGrid ItemsSource="{Binding Items}">
+        <DataGrid.Columns>
+          <DataGridTemplateColumn Width="42">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate><CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsProtected, Converter={StaticResource InvertBool}}" HorizontalAlignment="Center"/></DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTextColumn Header="Type" Binding="{Binding ItemType}" Width="115"/>
+          <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="1.2*"/>
+          <DataGridTextColumn Header="Size" Binding="{Binding SizeBytes, Converter={StaticResource BytesToString}}" Width="95"/>
+          <DataGridTemplateColumn Header="Safety" Width="110">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <TextBlock Text="BLOCKED" Foreground="{DynamicResource DangerBrush}" FontWeight="Bold" Visibility="{Binding IsProtected, Converter={StaticResource BoolToVis}}"/>
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTextColumn Header="Full Path / Protection Reason" Binding="{Binding Path}" Width="2.2*"/>
+          <DataGridTextColumn Header="Note" Binding="{Binding ProtectionReason}" Width="1.4*"/>
+        </DataGrid.Columns>
+      </DataGrid>
+    </Border>
+
+    <Grid Grid.Row="4" Margin="0,12,0,0">
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+        <Button Content="Clear Queue" Command="{Binding ClearCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,12,0"/>
+        <TextBlock Text="{Binding Status}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+      </StackPanel>
+      <Button Content="Execute Confirmed Deletion" Command="{Binding ExecuteCommand}" Style="{StaticResource DangerButton}" HorizontalAlignment="Right"/>
+    </Grid>
+  </Grid>
+</UserControl>
