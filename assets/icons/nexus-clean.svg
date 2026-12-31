@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#36CFFF"/>
+      <stop offset="100%" stop-color="#766BFF"/>
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#36CFFF" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#766BFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B111B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="10" y="10" width="236" height="236" rx="52" fill="#0B111B" stroke="url(#accentGrad)" stroke-width="5"/>
+  <circle cx="128" cy="128" r="96" fill="url(#coreGlow)"/>
+  <polygon points="128,36 207,82 207,174 128,220 49,174 49,82" fill="#0E1827" stroke="#36CFFF" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M128 60 L184 82 L179 138 L156 172 L128 194 L100 172 L77 138 L72 82 Z" fill="#111C2B" stroke="#766BFF" stroke-width="4" stroke-linejoin="round"/>
+  <polyline points="94,162 94,94 162,162 162,94" fill="none" stroke="url(#accentGrad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="94" r="9" fill="#36CFFF" stroke="#F1F5FA" stroke-width="2"/>
+  <circle cx="162" cy="162" r="9" fill="#766BFF" stroke="#F1F5FA" stroke-width="2"/>
+  <circle cx="94" cy="162" r="9" fill="#36D69A" stroke="#F1F5FA" stroke-width="2"/>
+  <circle cx="162" cy="94" r="9" fill="#36CFFF" stroke="#F1F5FA" stroke-width="2"/>
+  <path d="M190 52 L190 74 M179 63 L201 63" stroke="#F1F5FA" stroke-width="4" stroke-linecap="round"/>
+</svg>

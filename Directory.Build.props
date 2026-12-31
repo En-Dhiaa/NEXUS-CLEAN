@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <InformationalVersion>1.0.0</InformationalVersion>
+    <Product>NEXUS CLEAN</Product>
+    <Company>Eng. Dhiaa Abdulrahman Al-Hmiri</Company>
+    <Authors>Eng. Dhiaa Abdulrahman Al-Hmiri</Authors>
+    <Copyright>Copyright (c) 2026 Eng. Dhiaa Abdulrahman Al-Hmiri</Copyright>
+    <Description>NEXUS CLEAN — Advanced Windows Care System</Description>
+    <RepositoryUrl>https://github.com/En-Dhiaa/NEXUS-CLEAN</RepositoryUrl>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>NexusClean.Elevator</RootNamespace>
+    <AssemblyName>NexusClean.Elevator</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\assets\icons\nexus-clean.ico</ApplicationIcon>
+    <RuntimeFrameworkVersion>8.0.34</RuntimeFrameworkVersion>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NexusClean.Domain\NexusClean.Domain.csproj" />
+    <ProjectReference Include="..\NexusClean.Application\NexusClean.Application.csproj" />
+    <ProjectReference Include="..\NexusClean.Windows\NexusClean.Windows.csproj" />
+    <ProjectReference Include="..\NexusClean.Infrastructure\NexusClean.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

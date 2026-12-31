@@ -1,0 +1,46 @@
+# .NET / Visual Studio
+bin/
+obj/
+out/
+dist/
+publish/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.vscode/
+.idea/
+TestResults/
+coverage/
+*.trx
+
+# Logs & local app data
+*.log
+*.jsonl
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+Backups/
+Temp/
+
+# Certificates & Secrets
+*.pfx
+*.p12
+*.snk
+*.key
+*.pem
+*.env
+.env*
+NuGet.Config
+
+# OS Files
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+*.bak
+__pycache__/
+*.pyc
